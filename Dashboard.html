@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page">
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:28px">
+    <div>
+      <h1 class="page-title">Welcome back, {{ session.user_name }} 👋</h1>
+      <p class="page-sub">Book your favourite sports facility below</p>
+    </div>
+    <a href="/my_bookings" class="btn btn-outline">View All Bookings →</a>
+  </div>
+
+  {% if bookings %}
+  <div style="margin-bottom:32px">
+    <h2 style="font-size:16px;font-weight:600;color:#fff;margin-bottom:14px">📅 Upcoming bookings</h2>
+    <div style="display:flex;flex-direction:column;gap:10px">
+      {% for b in bookings %}
+      <div class="glass" style="padding:14px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap">
+        <div style="font-size:24px">{{ {'Cricket':'🏏','Football':'⚽','Basketball':'🏀','Badminton':'🏸','Swimming':'🏊'}.get(b.sport,'🏅') }}</div>
+        <div style="flex:1;min-width:120px">
+          <div style="font-size:14px;font-weight:600;color:#fff">{{ b.fname }}</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.45);margin-top:2px">{{ b.booking_date }} &bull; {{ b.start_time }}–{{ b.end_time }}</div>
+        </div>
+        <span class="badge badge-confirmed">Confirmed</span>
+        <a href="/cancel/{{ b.id }}" class="btn btn-danger btn-sm" onclick="return confirm('Cancel this booking?')">Cancel</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+
+  <h2 style="font-size:16px;font-weight:600;color:#fff;margin-bottom:16px">🏟️ Available Facilities</h2>
+  <div class="grid-2">
+    {% set icons = {'Cricket':'🏏','Football':'⚽','Basketball':'🏀','Badminton':'🏸','Swimming':'🏊'} %}
+    {% set colors = {'Cricket':'#f97316','Football':'#22c55e','Basketball':'#f59e0b','Badminton':'#3b82f6','Swimming':'#06b6d4'} %}
+    {% for f in facilities %}
+    <div class="card" style="display:flex;flex-direction:column;gap:12px">
+      <div style="display:flex;align-items:center;gap:14px">
+        <div class="sport-icon" style="background:{{ colors.get(f.sport,'#818cf8') }}33;color:{{ colors.get(f.sport,'#818cf8') }}">
+          {{ icons.get(f.sport,'🏅') }}
+        </div>
+        <div>
+          <div class="card-title">{{ f.name }}</div>
+          <div class="card-sub">{{ f.description }}</div>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px">
+        <span style="font-size:12px;color:rgba(255,255,255,.4)">👥 Capacity: {{ f.capacity }}</span>
+        <a href="/book/{{ f.id }}" class="btn btn-primary btn-sm">Book Now →</a>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
